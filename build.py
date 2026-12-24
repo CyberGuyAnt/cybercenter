@@ -151,7 +151,10 @@ def get_kev(now, errors):
         added = datetime.fromisoformat(v["dateAdded"]).replace(tzinfo=timezone.utc)
         ransomware = v.get("knownRansomwareCampaignUse") == "Known"
         fresh = (now - added).days <= 2
-        who = f"{v['vendorProject']} {v['product']}".strip()
+        vendor, product = v["vendorProject"], v["product"]
+        if product.lower().startswith(vendor.lower()):
+            vendor = ""  # CISA sometimes repeats the vendor inside the product name
+        who = f"{vendor} {product}".strip()
         blurb = (f"Hackers are already exploiting this flaw in {who}. "
                  f"CISA ordered federal agencies to fix it by {v.get('dueDate', 'soon')}.")
         if ransomware:
@@ -162,7 +165,7 @@ def get_kev(now, errors):
             "tier": "BREAKING" if (ransomware or fresh) else "HIGH",
             "title": f"{who}: {v['vulnerabilityName']}",
             "cve": v["cveID"],
-            "vendor": v["vendorProject"],
+            "vendor": vendor,
             "product": v["product"],
             "source": "CISA KEV",
             "link": f"https://nvd.nist.gov/vuln/detail/{v['cveID']}",
