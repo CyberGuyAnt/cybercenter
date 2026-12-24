@@ -2,7 +2,7 @@
 
 Cybersecurity news, presented like a sports broadcast. A live-updating dashboard that turns security alerts into something anyone can follow: a breaking-news ticker, a scoreboard of flaws attackers are exploiting right now, plain-English explanations, and alert sounds when something big drops.
 
-**Live:** https://cyberguyant.github.io/daily-cyber-brief/
+**Live:** https://cyberguyant.github.io/cybercenter/
 
 ## Why I built it
 
